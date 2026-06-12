@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+  <defs>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #17202a; }
+      .label { font: 600 17px Arial, sans-serif; fill: #17202a; }
+      .small { font: 14px Arial, sans-serif; fill: #34495e; }
+      .pin { font: 13px Arial, sans-serif; fill: #17202a; }
+      .box { fill: #f8fafc; stroke: #263445; stroke-width: 2; rx: 12; }
+      .subbox { fill: #ffffff; stroke: #7b8794; stroke-width: 1.5; rx: 8; }
+      .gnd { stroke: #20262e; stroke-width: 3; fill: none; }
+      .wire { stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-signal { stroke: #2563eb; }
+      .wire-i2c { stroke: #0f766e; }
+      .wire-power { stroke: #dc2626; }
+      .wire-gnd { stroke: #334155; }
+      .switch { fill: #fff7ed; stroke: #9a3412; stroke-width: 2; rx: 8; }
+      .lcd { fill: #ecfdf5; stroke: #047857; stroke-width: 2; rx: 12; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" fill="#ffffff"/>
+  <text x="50" y="55" class="title">Arduino Uno Turbo Keyboard Wiring</text>
+  <text x="50" y="84" class="small">Buttons use INPUT_PULLUP: connect each button between the Arduino input pin and GND.</text>
+
+  <rect x="390" y="130" width="330" height="500" class="box"/>
+  <text x="505" y="166" class="label">Arduino Uno R2/R3</text>
+  <text x="470" y="193" class="small">ATmega16U2 HID keyboard firmware</text>
+
+  <rect x="425" y="225" width="105" height="330" class="subbox"/>
+  <text x="448" y="251" class="label">Digital</text>
+
+  <rect x="585" y="225" width="105" height="210" class="subbox"/>
+  <text x="615" y="251" class="label">I2C</text>
+
+  <rect x="585" y="465" width="105" height="90" class="subbox"/>
+  <text x="612" y="491" class="label">Power</text>
+
+  <g class="pin">
+    <text x="448" y="290">D2</text>
+    <text x="448" y="335">D3</text>
+    <text x="448" y="380">D4</text>
+    <text x="448" y="425">D5</text>
+    <text x="448" y="470">D6</text>
+    <text x="612" y="290">A4 SDA</text>
+    <text x="612" y="335">A5 SCL</text>
+    <text x="612" y="510">5V</text>
+    <text x="612" y="540">GND</text>
+  </g>
+
+  <circle cx="425" cy="285" r="5" fill="#2563eb"/>
+  <circle cx="425" cy="330" r="5" fill="#2563eb"/>
+  <circle cx="425" cy="375" r="5" fill="#2563eb"/>
+  <circle cx="425" cy="420" r="5" fill="#2563eb"/>
+  <circle cx="425" cy="465" r="5" fill="#2563eb"/>
+  <circle cx="690" cy="285" r="5" fill="#0f766e"/>
+  <circle cx="690" cy="330" r="5" fill="#0f766e"/>
+  <circle cx="690" cy="505" r="5" fill="#dc2626"/>
+  <circle cx="690" cy="535" r="5" fill="#334155"/>
+
+  <rect x="65" y="235" width="180" height="55" class="switch"/>
+  <rect x="65" y="305" width="180" height="55" class="switch"/>
+  <rect x="65" y="375" width="180" height="55" class="switch"/>
+  <rect x="65" y="445" width="180" height="55" class="switch"/>
+  <rect x="65" y="540" width="180" height="55" class="switch"/>
+
+  <text x="110" y="268" class="label">K1 Button</text>
+  <text x="110" y="338" class="label">K2 Button</text>
+  <text x="110" y="408" class="label">K3 Button</text>
+  <text x="110" y="478" class="label">K4 Button</text>
+  <text x="92" y="573" class="label">SETUP Button</text>
+
+  <line x1="245" y1="262" x2="425" y2="285" class="wire wire-signal"/>
+  <line x1="245" y1="332" x2="425" y2="330" class="wire wire-signal"/>
+  <line x1="245" y1="402" x2="425" y2="375" class="wire wire-signal"/>
+  <line x1="245" y1="472" x2="425" y2="420" class="wire wire-signal"/>
+  <line x1="245" y1="567" x2="425" y2="465" class="wire wire-signal"/>
+
+  <text x="274" y="252" class="small">to D2</text>
+  <text x="274" y="323" class="small">to D3</text>
+  <text x="274" y="392" class="small">to D4</text>
+  <text x="274" y="463" class="small">to D5</text>
+  <text x="274" y="552" class="small">to D6</text>
+
+  <line x1="65" y1="262" x2="35" y2="262" class="wire wire-gnd"/>
+  <line x1="65" y1="332" x2="35" y2="332" class="wire wire-gnd"/>
+  <line x1="65" y1="402" x2="35" y2="402" class="wire wire-gnd"/>
+  <line x1="65" y1="472" x2="35" y2="472" class="wire wire-gnd"/>
+  <line x1="65" y1="567" x2="35" y2="567" class="wire wire-gnd"/>
+  <line x1="35" y1="262" x2="35" y2="610" class="wire wire-gnd"/>
+  <line x1="35" y1="610" x2="690" y2="535" class="wire wire-gnd"/>
+
+  <g transform="translate(16 616)">
+    <line x1="0" y1="0" x2="38" y2="0" class="gnd"/>
+    <line x1="7" y1="9" x2="31" y2="9" class="gnd"/>
+    <line x1="15" y1="18" x2="23" y2="18" class="gnd"/>
+  </g>
+  <text x="58" y="634" class="small">Common GND</text>
+
+  <rect x="830" y="220" width="210" height="170" class="lcd"/>
+  <text x="892" y="255" class="label">1602 I2C LCD</text>
+  <text x="858" y="292" class="pin">GND</text>
+  <text x="858" y="322" class="pin">VCC</text>
+  <text x="858" y="352" class="pin">SDA</text>
+  <text x="858" y="382" class="pin">SCL</text>
+
+  <circle cx="830" cy="287" r="5" fill="#334155"/>
+  <circle cx="830" cy="317" r="5" fill="#dc2626"/>
+  <circle cx="830" cy="347" r="5" fill="#0f766e"/>
+  <circle cx="830" cy="377" r="5" fill="#0f766e"/>
+
+  <line x1="690" y1="285" x2="830" y2="347" class="wire wire-i2c"/>
+  <line x1="690" y1="330" x2="830" y2="377" class="wire wire-i2c"/>
+  <line x1="690" y1="505" x2="830" y2="317" class="wire wire-power"/>
+  <line x1="690" y1="535" x2="830" y2="287" class="wire wire-gnd"/>
+
+  <text x="740" y="274" class="small">A4 SDA</text>
+  <text x="740" y="330" class="small">A5 SCL</text>
+  <text x="748" y="455" class="small">5V</text>
+  <text x="750" y="510" class="small">GND</text>
+
+  <rect x="830" y="460" width="210" height="120" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+  <text x="850" y="490" class="label">Button behavior</text>
+  <text x="850" y="520" class="small">Run: K1-K4 toggle macros</text>
+  <text x="850" y="545" class="small">Setup: K1 -, K2 +, K3 next</text>
+  <text x="850" y="570" class="small">Setup: K4 save, SETUP cancel</text>
+
+  <rect x="65" y="105" width="310" height="76" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" rx="10"/>
+  <text x="86" y="134" class="label">Wiring note</text>
+  <text x="86" y="160" class="small">No external pull-up resistors are needed.</text>
+  <text x="86" y="180" class="small">The sketch enables Arduino INPUT_PULLUP.</text>
+</svg>
