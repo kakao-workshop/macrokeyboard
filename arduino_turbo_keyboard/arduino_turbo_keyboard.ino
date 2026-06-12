@@ -8,6 +8,8 @@ LiquidCrystal_I2C lcd(LCD_ADDR, 16, 2);
 const byte SLOT_COUNT = 4;
 const byte MACRO_PINS[SLOT_COUNT] = {2, 3, 4, 5};
 const byte PIN_SETUP = 6;
+const byte PIN_LCD_BACKLIGHT_PWM = 9;
+const byte LCD_BACKLIGHT_BRIGHTNESS = 100; // 0-255
 
 // Set this to true while checking buttons in Serial Monitor. It disables HID reports.
 const bool DEBUG_SERIAL = false;
@@ -121,6 +123,8 @@ void setup() {
 
   pinMode(PIN_SETUP, INPUT_PULLUP);
   setupButton = makeButton(PIN_SETUP);
+  pinMode(PIN_LCD_BACKLIGHT_PWM, OUTPUT);
+  analogWrite(PIN_LCD_BACKLIGHT_PWM, LCD_BACKLIGHT_BRIGHTNESS);
 
   loadConfig();
   if (FORCE_DEFAULT_ON_BOOT) {

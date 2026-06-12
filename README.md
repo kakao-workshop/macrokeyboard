@@ -11,6 +11,7 @@ Arduino Uno R2/R3로 만드는 4슬롯 반복 입력 매크로 키보드입니�
 - ON으로 켜는 순간 즉시 1회 입력 후 반복 동작
 - EEPROM 저장 및 전원 재부팅 후 설정 복원
 - 1602 I2C LCD 상태 표시
+- D9 PWM 기반 LCD backlight brightness control
 - 매크로 스위치 4개 + SETUP 버튼 1개로 메뉴 조작
 - 설정 메뉴 진입 중에는 ON/OFF 상태와 타이밍 유지, HID 입력만 일시정지
 - 여러 슬롯 입력 시점이 겹칠 경우 긴 반복 주기의 슬롯 우선 입력
@@ -37,12 +38,26 @@ Arduino Uno R2/R3로 만드는 4슬롯 반복 입력 매크로 키보드입니�
 | D4 | K3 button | Slot 3 toggle / menu control |
 | D5 | K4 button | Slot 4 toggle / menu control |
 | D6 | SETUP button | Enter/cancel setup menu |
+| D9 | LCD LED+/A | PWM backlight brightness |
 | A4 | LCD SDA | I2C data |
 | A5 | LCD SCL | I2C clock |
 | 5V | LCD VCC | LCD power |
 | GND | LCD GND, buttons | Common ground |
 
 See [`wiring_diagram.svg`](wiring_diagram.svg) for the wiring diagram.
+
+## Backlight PWM
+
+The sketch uses Arduino Uno PWM pin `D9` to control LCD backlight brightness.
+
+```cpp
+const byte PIN_LCD_BACKLIGHT_PWM = 9;
+const byte LCD_BACKLIGHT_BRIGHTNESS = 160; // 0-255
+```
+
+Use this only for the LCD backlight LED `+` / `A` pin. Keep the LCD logic `VCC` connected to `5V`.
+
+Most PCF8574 LCD backpacks have an `LED` jumper for backlight power. To dim the backlight, remove the jumper and connect the LED `+` side to `D9`. The other side remains controlled by the backpack circuit. Some modules expose this as `A` / `LED+`; others may require checking the board trace.
 
 ## LCD Display
 

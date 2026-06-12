@@ -12,6 +12,7 @@
       .wire-signal { stroke: #2563eb; }
       .wire-i2c { stroke: #0f766e; }
       .wire-power { stroke: #dc2626; }
+      .wire-pwm { stroke: #ca8a04; }
       .wire-gnd { stroke: #334155; }
       .switch { fill: #fff7ed; stroke: #9a3412; stroke-width: 2; rx: 8; }
       .lcd { fill: #ecfdf5; stroke: #047857; stroke-width: 2; rx: 12; }
@@ -41,6 +42,7 @@
     <text x="448" y="380">D4</text>
     <text x="448" y="425">D5</text>
     <text x="448" y="470">D6</text>
+    <text x="448" y="515">D9 PWM</text>
     <text x="612" y="290">A4 SDA</text>
     <text x="612" y="335">A5 SCL</text>
     <text x="612" y="510">5V</text>
@@ -52,6 +54,7 @@
   <circle cx="425" cy="375" r="5" fill="#2563eb"/>
   <circle cx="425" cy="420" r="5" fill="#2563eb"/>
   <circle cx="425" cy="465" r="5" fill="#2563eb"/>
+  <circle cx="425" cy="510" r="5" fill="#ca8a04"/>
   <circle cx="690" cy="285" r="5" fill="#0f766e"/>
   <circle cx="690" cy="330" r="5" fill="#0f766e"/>
   <circle cx="690" cy="505" r="5" fill="#dc2626"/>
@@ -96,27 +99,31 @@
   </g>
   <text x="58" y="634" class="small">Common GND</text>
 
-  <rect x="830" y="220" width="210" height="170" class="lcd"/>
+  <rect x="830" y="220" width="210" height="205" class="lcd"/>
   <text x="892" y="255" class="label">1602 I2C LCD</text>
   <text x="858" y="292" class="pin">GND</text>
   <text x="858" y="322" class="pin">VCC</text>
   <text x="858" y="352" class="pin">SDA</text>
   <text x="858" y="382" class="pin">SCL</text>
+  <text x="858" y="412" class="pin">LED+/A</text>
 
   <circle cx="830" cy="287" r="5" fill="#334155"/>
   <circle cx="830" cy="317" r="5" fill="#dc2626"/>
   <circle cx="830" cy="347" r="5" fill="#0f766e"/>
   <circle cx="830" cy="377" r="5" fill="#0f766e"/>
+  <circle cx="830" cy="407" r="5" fill="#ca8a04"/>
 
   <line x1="690" y1="285" x2="830" y2="347" class="wire wire-i2c"/>
   <line x1="690" y1="330" x2="830" y2="377" class="wire wire-i2c"/>
   <line x1="690" y1="505" x2="830" y2="317" class="wire wire-power"/>
   <line x1="690" y1="535" x2="830" y2="287" class="wire wire-gnd"/>
+  <line x1="425" y1="510" x2="830" y2="407" class="wire wire-pwm"/>
 
   <text x="740" y="274" class="small">A4 SDA</text>
   <text x="740" y="330" class="small">A5 SCL</text>
   <text x="748" y="455" class="small">5V</text>
   <text x="750" y="510" class="small">GND</text>
+  <text x="540" y="503" class="small">D9 PWM to LED+/A only</text>
 
   <rect x="830" y="460" width="210" height="120" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
   <text x="850" y="490" class="label">Button behavior</text>

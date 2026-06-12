@@ -168,11 +168,22 @@
       <tr><td>D4</td><td>K3 스위치</td><td>실행 화면에서 슬롯 3 ON/OFF</td></tr>
       <tr><td>D5</td><td>K4 스위치</td><td>실행 화면에서 슬롯 4 ON/OFF</td></tr>
       <tr><td>D6</td><td>SETUP 버튼</td><td>실행 화면에서는 설정 진입, 설정 화면에서는 저장 없이 복귀</td></tr>
+      <tr><td>D9</td><td>LCD LED+/A</td><td>PWM 백라이트 밝기 제어</td></tr>
       <tr><td>A4</td><td>LCD SDA</td><td>I2C 데이터</td></tr>
       <tr><td>A5</td><td>LCD SCL</td><td>I2C 클럭</td></tr>
       <tr><td>5V/GND</td><td>LCD 및 버튼 공통</td><td>버튼은 각 입력핀과 GND 사이에 연결</td></tr>
     </tbody>
   </table>
+
+  <div class="note">
+    LCD 모듈 전체 <code>VCC</code>를 PWM 핀에 연결하면 안 됩니다. LCD 로직 전원은 계속 <code>5V</code>에 연결하고, 백라이트 LED의 <code>+</code> 또는 <code>A</code> 단자만 <code>D9</code>에 연결하세요. PCF8574 백팩에 <code>LED</code> 점퍼가 있다면 점퍼를 제거한 뒤 LED+ 쪽 핀을 <code>D9</code>에 연결하는 방식입니다.
+  </div>
+
+  <h2>백라이트 밝기</h2>
+  <p>스케치 상단의 다음 값을 바꾸면 LCD 백라이트 밝기를 조절할 수 있습니다.</p>
+  <pre>const byte PIN_LCD_BACKLIGHT_PWM = 9;
+const byte LCD_BACKLIGHT_BRIGHTNESS = 160; // 0-255</pre>
+  <p><code>LCD_BACKLIGHT_BRIGHTNESS</code>는 <code>0</code>이면 꺼짐, <code>255</code>이면 최대 밝기입니다. 기본값은 눈부심을 줄이기 위해 <code>160</code>으로 설정했습니다.</p>
 
   <h2>LCD 표시 규칙</h2>
   <p>LCD 16칸을 4칸씩 나누어 K1~K4를 표시합니다. 각 슬롯의 1줄은 키와 상태, 2줄은 반복 시간입니다.</p>
